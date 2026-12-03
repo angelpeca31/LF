@@ -17,7 +17,7 @@ class CliFixture(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()
         self.spec = json.loads((PROJECT / "examples/code-review.spec.json").read_text(encoding="utf-8"))
         self.spec_path = self.root / "spec.json"
         self.write_spec()

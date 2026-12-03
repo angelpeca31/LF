@@ -1,8 +1,10 @@
 # Skill Creator Portable
 
-Entrega ejecutable de la Fase 2, versión 0.3.1. Incluye creación desde JSON, importación de directorios y paquetes `.skill` o `.zip`, validación, evaluación declarativa, exportación ZIP reproducible, inicialización de espacios de trabajo, listado, instalación mediante planes y refinamiento revisable.
+Entrega ejecutable de la Fase 2, versión 0.3.2. Incluye creación desde JSON, importación de directorios y paquetes `.skill` o `.zip`, validación, evaluación declarativa, exportación ZIP reproducible, inicialización de espacios de trabajo, listado, instalación mediante planes y refinamiento revisable.
 
 La importación de paquetes comprueba sus rutas y contenidos antes de publicar una Skill validada. La importación, exportación, instalación y el refinamiento conservan las carpetas vacías. Los planes nuevos incluyen la lista de directorios del origen para detectar cambios en esa estructura. Los planes anteriores siguen siendo compatibles.
+
+En macOS, las rutas del sistema `/var`, `/tmp` y `/etc` se normalizan a sus destinos estándar en `/private` cuando coinciden con esos enlaces del sistema. Los enlaces dentro de las Skills y los destinos continúan pasando por la validación de rutas.
 
 ## Instalación
 

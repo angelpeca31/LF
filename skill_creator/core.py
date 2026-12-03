@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 import tempfile
 import unicodedata
 import zipfile
@@ -13,6 +14,13 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import yaml
+
+
+MACOS_SYSTEM_ALIASES = {
+    "/var": "/private/var",
+    "/tmp": "/private/tmp",
+    "/etc": "/private/etc",
+}
 
 
 class InputError(ValueError):
@@ -91,6 +99,12 @@ def relative_path(value):
 def checked_path(path):
     """Reject symlinks and Windows junctions on every existing component."""
     path = Path(os.path.abspath(path))
+    if sys.platform == "darwin":
+        for alias_name, target_name in MACOS_SYSTEM_ALIASES.items():
+            alias, target = Path(alias_name), Path(target_name)
+            if path.is_relative_to(alias) and alias.is_symlink() and alias.resolve() == target:
+                path = target / path.relative_to(alias)
+                break
     for component in [*reversed(path.parents), path]:
         if component.is_symlink() or component.is_junction():
             raise InputError(f"Enlace no permitido: {component}")
