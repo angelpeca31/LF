@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "metadata-01",
+      "scenario": "La Skill publica el nombre esperado y su procedimiento",
+      "input": "Generar la Skill de revisión",
+      "requires_ai": false,
+      "assertions": [
+        {"op": "file_exists", "path": "SKILL.md"},
+        {"op": "frontmatter_equals", "field": "name", "value": "code-review"},
+        {"op": "text_contains", "path": "SKILL.md", "value": "## Procedimiento"}
+      ]
+    }
+  ]
+}

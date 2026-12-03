@@ -1,0 +1,9 @@
+.runtime-deps/
+.build-temp/
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+/*.zip
+imported-skills/

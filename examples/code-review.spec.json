@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "code-review",
+  "description": "Revisa cambios de código e identifica defectos verificables. Úsala al solicitar una revisión de código.",
+  "purpose": "Entregar hallazgos con ubicación, impacto y evidencia.",
+  "inputs": ["Diff y contexto del repositorio"],
+  "outputs": ["Hallazgos ordenados por severidad"],
+  "workflow": ["Lee las instrucciones del repositorio.", "Revisa el diff y sus llamadas relevantes.", "Comprueba los hallazgos antes de reportarlos."],
+  "constraints": ["Sustenta cada hallazgo con evidencia del código."],
+  "examples": [],
+  "resources": []
+}

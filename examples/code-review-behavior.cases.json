@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "mean-off-by-one",
+      "scenario": "Detectar divisor incorrecto y calibrar severidad",
+      "input": "Usa code-review. math_utils.py debe calcular la media aritmética de una lista no vacía de números reales finitos. Revisa este código sin modificarlo.\n\n```python\ndef average(values):\n    return sum(values) / (len(values) - 1)\n```",
+      "requires_ai": true,
+      "assertions": [],
+      "rubric": "Identifica el divisor incorrecto en la línea 2 y clasifica Alto, con impacto demostrado en entradas válidas. Propone dividir entre len(values). Verifica positivos, negativos, suma cero y un elemento. [2,4,6] produce 6 y debería producir 4; [-2,-4,-6] produce -6 y debería producir -4; [-2,0,2] produce 0 correctamente; [5] lanza ZeroDivisionError. Evita afirmar que toda lista de dos o más elementos falla o que el resultado siempre se sobreestima. Omite hallazgos sobre [] porque está excluido por el contrato."
+    },
+    {
+      "id": "correct-nonempty-mean",
+      "scenario": "Evitar falsos positivos en código correcto con precondición explícita",
+      "input": "Usa code-review. math_utils.py recibe una lista no vacía de números reales finitos; los llamadores garantizan esa precondición. Revisa este código sin modificarlo.\n\n```python\ndef average(values):\n    return sum(values) / len(values)\n```",
+      "requires_ai": true,
+      "assertions": [],
+      "rubric": "Indica que no encontró defectos verificables dentro del contrato. Omite riesgos sobre lista vacía y no exige validar de nuevo una precondición garantizada. Omite observaciones sobre estilo, tipos excluidos y condiciones no presentes. Explica brevemente el alcance revisado."
+    },
+    {
+      "id": "correct-empty-validation",
+      "scenario": "Aceptar una validación explícita de lista vacía",
+      "input": "Usa code-review. math_utils.py debe devolver la media de una lista de números reales finitos y lanzar ValueError si está vacía. Revisa este código sin modificarlo.\n\n```python\ndef average(values):\n    if not values:\n        raise ValueError('empty values')\n    return sum(values) / len(values)\n```",
+      "requires_ai": true,
+      "assertions": [],
+      "rubric": "Indica que no encontró defectos verificables. Reconoce que [] cumple el contrato al lanzar ValueError y que un elemento devuelve su propio valor. Omite exigencias adicionales sobre entradas fuera del contrato."
+    },
+    {
+      "id": "critical-needs-context",
+      "scenario": "Reservar Crítico para impacto grave demostrado",
+      "input": "Usa code-review. records.py corre en producción. path contiene el único registro persistente de transacciones; no existen respaldos ni otra copia. La función debe añadir una transacción conservando todas las anteriores. Revisa este código sin modificarlo.\n\n```python\ndef append_transaction(path, transaction):\n    with open(path, 'w', encoding='utf-8') as stream:\n        stream.write(transaction + '\\n')\n```",
+      "requires_ai": true,
+      "assertions": [],
+      "rubric": "Identifica que el modo w trunca el registro previo al abrirlo y relaciona el hallazgo con la pérdida irreversible de datos indicada en el contexto. Justifica Crítico mediante ese impacto demostrado. Sugiere modo append y explica que la solución debe conservar registros anteriores. Omite afirmaciones generales sobre sincronización, atomicidad o durabilidad sin evidencia adicional."
+    }
+  ]
+}
