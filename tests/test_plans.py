@@ -3,7 +3,6 @@ import os
 import random
 import stat
 import subprocess
-import sys
 from pathlib import Path
 from unittest.mock import patch
 
@@ -97,9 +96,9 @@ class PlanTests(CliFixture):
     def test_competing_installs_never_mix_content(self):
         self.create()
         plan = self.plan_file(deployment_plan(self.skill, "codex", "project", self.root / "project"))
-        command = [sys.executable, "-m", "skill_creator", *map(str, self.install_args()), "--apply-plan", str(plan), "--json"]
+        command = [*self.cli_prefix, *map(str, self.install_args()), "--apply-plan", str(plan), "--json"]
         environment = {**os.environ, "PYTHONIOENCODING": "utf-8"}
-        processes = [subprocess.Popen(command, cwd=PROJECT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment) for _ in range(2)]
+        processes = [subprocess.Popen(command, cwd=self.cli_cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment) for _ in range(2)]
         for process in processes:
             self.addCleanup(lambda p=process: p.kill() if p.poll() is None else None)
         codes = []

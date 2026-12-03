@@ -84,10 +84,20 @@ python -m unittest discover -s tests -v
 
 Las pruebas usan la CLI en procesos separados y carpetas temporales. Cubren el flujo de extremo a extremo, entradas malformadas, traversal, scripts importados, enlaces, conflictos, planes obsoletos, instalaciones simultáneas, restauración del refinamiento y consentimiento y fallos de proveedores. La matriz de CI configura Python 3.12–3.14 en Windows, macOS y Linux.
 
+Después de instalar la versión actual del proyecto, activa el modo de prueba del paquete instalado.
+
+```powershell
+$env:SKILL_CREATOR_TEST_INSTALLED = '1'
+.venv/Scripts/python -m unittest discover -s tests -v
+Remove-Item Env:SKILL_CREATOR_TEST_INSTALLED
+```
+
+En este modo, cada proceso de la CLI se inicia desde una carpeta temporal con Python aislado (`-I`) y salida UTF-8. Las comprobaciones verifican el origen del módulo, la versión de los metadatos instalados y la carga del punto de entrada registrado. La CI ejecuta la batería habitual y esta modalidad en cada combinación de sistema y versión de Python.
+
 La prueba opcional de descubrimiento nativo requiere Codex CLI instalado y acceso a su base de estado local. Se activa con `SKILL_CREATOR_CODEX_INTEGRATION=1`. Instala una Skill en un proyecto temporal y comprueba que `skills/list` del app-server la devuelve habilitada. Consulta los resultados y pendientes en [el informe de pruebas](skill-creator-v04/docs/testing/results-v0.2.1.md).
 
 ## Estado de desarrollo
 
 La referencia de diseño está en [la especificación v0.4](skill-creator-v04/README.md). Esta entrega incorpora los cuatro primeros incrementos del plan. La integración con proveedores remotos queda para una decisión posterior.
 
-El listado inspecciona las raíces estándar seleccionadas y sus Skills inmediatas. Las pruebas de descubrimiento dentro de los agentes y la ejecución en macOS y Linux quedan pendientes. La licencia MIT sigue propuesta en la especificación.
+El listado inspecciona las raíces estándar seleccionadas y sus Skills inmediatas. La matriz del núcleo aprobó Windows, Linux y macOS 15 Intel con Python 3.12–3.14. Las pruebas nativas completas de los agentes conservan sus comprobaciones pendientes. La licencia MIT sigue propuesta en la especificación.

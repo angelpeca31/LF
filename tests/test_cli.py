@@ -26,10 +26,20 @@ class CliFixture(unittest.TestCase):
     def write_spec(self):
         self.spec_path.write_text(json.dumps(self.spec), encoding="utf-8")
 
+    @property
+    def cli_prefix(self):
+        if os.environ.get("SKILL_CREATOR_TEST_INSTALLED") == "1":
+            return [sys.executable, "-I", "-X", "utf8", "-m", "skill_creator"]
+        return [sys.executable, "-m", "skill_creator"]
+
+    @property
+    def cli_cwd(self):
+        return self.root if os.environ.get("SKILL_CREATOR_TEST_INSTALLED") == "1" else PROJECT
+
     def run_cli(self, *arguments, code=0):
         completed = subprocess.run(
-            [sys.executable, "-m", "skill_creator", *map(str, arguments), "--json"],
-            cwd=PROJECT, capture_output=True, text=True, encoding="utf-8",
+            [*self.cli_prefix, *map(str, arguments), "--json"],
+            cwd=self.cli_cwd, capture_output=True, text=True, encoding="utf-8",
             env={**os.environ, "PYTHONIOENCODING": "utf-8"}, timeout=20,
         )
         self.assertEqual(completed.returncode, code, completed.stdout + completed.stderr)

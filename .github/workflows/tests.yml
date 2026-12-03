@@ -22,3 +22,8 @@ jobs:
       - run: python -m unittest discover -s tests -v
         env:
           PYTHONIOENCODING: utf-8
+      - name: Verify installed package from isolated directories
+        run: python -m unittest discover -s tests -v
+        env:
+          PYTHONIOENCODING: utf-8
+          SKILL_CREATOR_TEST_INSTALLED: '1'
