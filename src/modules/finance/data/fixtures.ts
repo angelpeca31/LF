@@ -3,6 +3,8 @@ import { today } from "../domain/ledger";
 export function initialFinance(): FinanceState {
   const date = today();
   return {
+    dataScope: "demo",
+    ownerId: "lifeos-demo",
     banks: [
       { id: "aurora", name: "Banco Aurora · ejemplo", enabled: true },
       { id: "norte", name: "Banco Norte · ejemplo", enabled: true },
@@ -94,5 +96,19 @@ export function initialFinance(): FinanceState {
         target: 3000000,
       },
     ],
+  };
+}
+
+export function emptyFinance(
+  ownerId: string = crypto.randomUUID(),
+): FinanceState {
+  return {
+    ownerId,
+    dataScope: "real",
+    banks: [],
+    accounts: [],
+    movements: [],
+    budgets: [],
+    goals: [],
   };
 }

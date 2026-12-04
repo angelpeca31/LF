@@ -1,8 +1,10 @@
 import { localDate, weekday } from "../domain/training";
 import type { FitnessState } from "../domain/training";
+import { createWorkspace } from "../domain/workspace";
 export function initialFitness(): FitnessState {
   const day = weekday(localDate());
   return {
+    workspace: createWorkspace(),
     preferences: {
       goal: "Constancia",
       level: "Principiante",

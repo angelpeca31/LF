@@ -1,13 +1,10 @@
-export const exerciseCatalog = [
-  { id: "squat", name: "Sentadilla", group: "Piernas" },
-  { id: "row", name: "Remo con mancuerna", group: "Espalda" },
-  { id: "press", name: "Press de pecho", group: "Pecho" },
-  { id: "lunge", name: "Desplante", group: "Piernas" },
-  { id: "curl", name: "Curl de bíceps", group: "Brazos" },
-  { id: "raise", name: "Elevación lateral", group: "Hombros" },
-  { id: "bridge", name: "Puente de glúteos", group: "Piernas" },
-  { id: "pushup", name: "Flexiones", group: "Pecho" },
-] as const;
+import type { Workspace } from "./workspace";
+import { ExerciseLibrary } from "../data/exerciseLibrary";
+export const exerciseCatalog = ExerciseLibrary.map((item) => ({
+  id: item.id,
+  name: item.name,
+  group: item.primary[0],
+}));
 export interface Exercise {
   id: string;
   exerciseId: string;
@@ -34,12 +31,31 @@ export interface LoggedSet {
   reps: number;
   weight: number;
   done: boolean;
+  rpe?: number;
+  rir?: number;
+  pain?: boolean;
+  note?: string;
+  loadKnown?: boolean;
+  targetRpe?: number;
+  targetRir?: number;
 }
 export interface SessionExercise {
   id: string;
   exerciseId: string;
   rest: number;
   sets: LoggedSet[];
+  skipped?: boolean;
+  skipReason?: string;
+  notes?: string;
+  setDrafts?: Record<number, SetDraft>;
+  targets?: { reps: number; weight: number }[];
+}
+export interface SetDraft {
+  reps: string;
+  weight: string;
+  rpe: string;
+  rir: string;
+  note: string;
 }
 export interface Session {
   id: string;
@@ -49,8 +65,24 @@ export interface Session {
   status: "active" | "completed";
   exercises: SessionExercise[];
   minutes: number;
+  ownerId?: string;
+  planSessionId?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  timerStartedAt?: number;
+  elapsedMs?: number;
+  paused?: boolean;
+  restUntil?: number;
+  restTimer?: {
+    duration: number;
+    autoStart: boolean;
+    remainingMs?: number;
+    endedAt?: number;
+  };
+  notes?: string;
 }
 export interface FitnessState {
+  workspace?: Workspace;
   preferences: Preferences;
   routines: Routine[];
   sessions: Session[];
@@ -189,6 +221,23 @@ export function updateSet(
   if (!exercise || !exercise.sets[index])
     throw new Error("No se encontró la serie.");
   const updated = { ...exercise.sets[index], ...patch };
+  if (session.paused)
+    throw new Error("Reanuda la sesión antes de registrar series.");
+  if (exercise.skipped) throw new Error("Este ejercicio fue omitido.");
+  if (updated.pain && updated.done)
+    throw new Error(
+      "Interrumpe el ejercicio si hay dolor; utiliza Omitir y registra la molestia.",
+    );
+  if (
+    updated.rpe !== undefined &&
+    (!Number.isFinite(updated.rpe) || updated.rpe < 0 || updated.rpe > 10)
+  )
+    throw new Error("RPE debe estar entre 0 y 10.");
+  if (
+    updated.rir !== undefined &&
+    (!Number.isInteger(updated.rir) || updated.rir < 0 || updated.rir > 10)
+  )
+    throw new Error("RIR debe estar entre 0 y 10.");
   checkLoad(updated.reps, updated.weight);
   if (typeof updated.done !== "boolean")
     throw new Error("Estado de serie inválido.");
@@ -214,7 +263,9 @@ export function updateSet(
   };
 }
 export function sessionProgress(session: Session) {
-  const sets = session.exercises.flatMap((item) => item.sets);
+  const sets = session.exercises
+    .filter((item) => !item.skipped)
+    .flatMap((item) => item.sets);
   return { done: sets.filter((item) => item.done).length, total: sets.length };
 }
 export function finishSession(
@@ -225,6 +276,8 @@ export function finishSession(
   const session = state.sessions.find((item) => item.id === id);
   if (!session || session.status !== "active")
     throw new Error("No hay una sesión activa para finalizar.");
+  if (session.paused)
+    throw new Error("Reanuda o descarta la sesión antes de finalizar.");
   const progress = sessionProgress(session);
   if (!progress.total || progress.done !== progress.total)
     throw new Error("Completa todas las series antes de finalizar la sesión.");
@@ -281,15 +334,31 @@ export function dailyTraining(state: FitnessState, date = localDate()) {
     (item) => item.date === date && item.status === "active",
   );
   const scheduled = state.preferences.days.includes(weekday(date));
+  const plan = state.workspace?.plans.find(
+    (item) => item.id === state.workspace?.activePlanId,
+  );
+  const planned =
+    plan?.sessions.filter(
+      (item) => item.date === date && item.status !== "skipped",
+    ) ?? [];
+  const cardio =
+    state.workspace?.cardio.filter((item) => item.date === date) ?? [];
+  const scheduledToday = plan ? planned.length > 0 : scheduled;
   return {
-    scheduled,
-    completed: completed.length,
+    scheduled: scheduledToday,
+    completed: completed.length + cardio.length,
     active,
-    recordedRoutineName: active?.routineName ?? completed.at(-1)?.routineName,
+    recordedRoutineName:
+      active?.routineName ??
+      completed.at(-1)?.routineName ??
+      cardio.at(-1)?.modality ??
+      planned[0]?.title,
+    time: planned[0]?.time ?? state.preferences.time,
     routine: state.routines.find(
       (item) => item.id === state.preferences.routineId,
     ),
-    target: scheduled || active || completed.length ? 1 : 0,
+    target:
+      scheduledToday || active || completed.length || cardio.length ? 1 : 0,
   };
 }
 export function trainingStats(state: FitnessState) {

@@ -16,7 +16,7 @@ export function ExpenseChart({
   month: string;
   onMonthChange: (month: string) => void;
 }) {
-  const { state } = useFinance();
+  const { state, mode } = useFinance();
   const data = categories
     .map((name, index) => ({
       name,
@@ -48,8 +48,8 @@ export function ExpenseChart({
       }
     >
       <p className="fine-print">
-        Distribución del gasto de {month}, sin transferencias. Datos de
-        demostración.
+        Distribución del gasto de {month}, sin transferencias.
+        {mode === "demo" ? " Datos de demostración." : ""}
       </p>
       {total > 0 ? (
         <div className="expense-chart-layout">
@@ -138,10 +138,7 @@ export function ExpenseChart({
           </svg>
           <div>
             <strong>Sin gastos este mes</strong>
-            <p>
-              Elige otro mes o registra un gasto de ejemplo para ver su
-              distribución.
-            </p>
+            <p>Elige otro mes o registra un gasto para ver su distribución.</p>
           </div>
         </div>
       )}

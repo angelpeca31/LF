@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-04",
+  "environment": "development, IAB desktop viewport, single uncontrolled-host sample",
+  "label": "native-wall-push",
+  "frames": 482,
+  "elapsedMs": 8016.468000000001,
+  "fps": 60.00148693913578,
+  "meanFrameMs": 16.66625363825364,
+  "p95FrameMs": 16.800000000000182,
+  "meanScriptMs": 0.24730290763111035,
+  "reactCommits": 31,
+  "reactRenderMs": 20.19999933242798,
+  "cycles": 2,
+  "meanCycleMs": 3208.2340000000004
+}

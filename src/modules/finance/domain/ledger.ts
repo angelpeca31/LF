@@ -19,6 +19,11 @@ export interface Account {
   reference: number;
   cutDay: number;
   payDay: number;
+  ownerId?: string;
+  last4?: string;
+  hidden?: boolean;
+  archived?: boolean;
+  reminders?: boolean;
 }
 export interface Movement {
   id: string;
@@ -43,6 +48,8 @@ export interface Goal {
   target: number;
 }
 export interface FinanceState {
+  ownerId?: string;
+  dataScope?: "real" | "demo" | "legacy";
   banks: Bank[];
   accounts: Account[];
   movements: Movement[];
@@ -53,6 +60,9 @@ export interface Bank {
   id: string;
   name: string;
   enabled: boolean;
+  institutionId?: string;
+  color?: string;
+  ownerId?: string;
 }
 export function today() {
   return new Intl.DateTimeFormat("en-CA", {
@@ -110,6 +120,8 @@ export function balances(state: FinanceState) {
 export function validateState(state: FinanceState, date = today()): void {
   const bankIds = new Set<string>();
   for (const bank of state.banks) {
+    if (state.ownerId && bank.ownerId && bank.ownerId !== state.ownerId)
+      throw new Error("El banco pertenece a otro propietario.");
     if (
       !bank.id ||
       bankIds.has(bank.id) ||
@@ -124,6 +136,10 @@ export function validateState(state: FinanceState, date = today()): void {
   }
   const ids = new Set<string>();
   for (const account of state.accounts) {
+    if (state.ownerId && account.ownerId && account.ownerId !== state.ownerId)
+      throw new Error("La cuenta pertenece a otro propietario.");
+    if (account.last4 && !/^\d{4}$/.test(account.last4))
+      throw new Error("Registra únicamente los últimos cuatro dígitos.");
     if (!bankIds.has(account.bankId))
       throw new Error("Cada cuenta debe pertenecer a un banco existente.");
     if (ids.has(account.id) || !account.id)
@@ -141,8 +157,7 @@ export function validateState(state: FinanceState, date = today()): void {
       (account.limit <= 0 || account.opening > account.limit)
     )
       throw new Error("El límite debe ser positivo y cubrir la deuda inicial.");
-    if (account.type === "debit" && account.reference <= 0)
-      throw new Error("Define una referencia de liquidez mayor a cero.");
+    // Referencia opcional: cero implica que no existe base para un porcentaje.
     if (
       account.type === "credit" &&
       [account.cutDay, account.payDay].some(
@@ -311,7 +326,10 @@ export function upcomingDates(state: FinanceState, from = today()) {
     return `${y}-${String(m + 1).padStart(2, "0")}-${String(actual).padStart(2, "0")}`;
   }
   return state.accounts
-    .filter((item) => item.type === "credit")
+    .filter(
+      (item) =>
+        item.type === "credit" && !item.archived && item.reminders !== false,
+    )
     .flatMap((item) => [
       {
         id: `${item.id}-cut`,

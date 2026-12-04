@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ActivitySummary } from "../fitness/components/ActivitySummary";
 import { Avatar } from "../../shared/components/Avatar";
 import {
   PageHeading,
@@ -52,6 +53,7 @@ export function NutritionPage() {
         subtitle="Comer bien empieza con un plan que va contigo."
         icon="food"
       />
+      <ActivitySummary />
       <div className="nutrition-top">
         <section className="card goal-card">
           <div className="goal-avatar">

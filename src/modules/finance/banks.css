@@ -191,3 +191,345 @@
     font-size: 11px;
   }
 }
+.finance-scope-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 15px;
+}
+.finance-scope-switch button {
+  border: 1px solid #e7e2ef;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 12px;
+  background: #fff;
+  color: #79658c;
+  cursor: pointer;
+}
+.finance-scope-switch button[aria-pressed="true"] {
+  background: #eee7fa;
+  color: #7746b4;
+  border-color: #dac8f0;
+}
+.institution-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+.institution-card {
+  text-align: left;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e8e5ee;
+  background: #fff;
+  padding: 16px;
+  border-radius: 18px;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 3px 14px #9e8bb111;
+  color: #273046;
+}
+.institution-card:hover,
+.institution-card.selected {
+  border-color: var(--bank-color);
+  background: linear-gradient(125deg, #fff, var(--bank-tint));
+}
+.institution-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--bank-tint);
+  color: var(--bank-color);
+  font-size: 15px;
+  font-weight: 500;
+}
+.institution-mark img {
+  max-width: 36px;
+  max-height: 32px;
+}
+.institution-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.institution-name strong {
+  font-size: 16px;
+  font-weight: 500;
+}
+.institution-name small,
+.institution-debit small {
+  font-size: 11px;
+  color: #7c8394;
+}
+.institution-debit {
+  grid-column: 1/-1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.institution-debit strong {
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.institution-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  grid-column: 1/-1;
+}
+.institution-types span {
+  background: var(--bank-tint);
+  color: var(--bank-color);
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+.institution-detail {
+  padding-top: 18px;
+  margin-top: 18px;
+  border-top: 1px solid #eee9f2;
+}
+.institution-detail > header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.institution-detail > header > div {
+  margin-right: auto;
+}
+.institution-detail h3 {
+  font-weight: 500;
+  margin: 0;
+}
+.institution-detail header p {
+  font-size: 11px;
+  color: #8890a1;
+  margin: 4px 0;
+}
+.bank-hub .bank-show-all {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 11px;
+  margin: 14px 0;
+}
+.bank-hub .bank-show-all input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+.institution-accounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 12px;
+}
+.institution-account {
+  min-width: 0;
+  border: 1px solid #e7e3ee;
+  border-radius: 16px;
+  padding: 15px;
+  background: #fff;
+}
+.institution-account > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.institution-account header small {
+  color: #8c8397;
+  font-size: 10px;
+}
+.institution-account h4 {
+  font-size: 16px;
+  margin: 5px 0;
+  font-weight: 500;
+}
+.account-context {
+  position: relative;
+  font-size: 12px;
+}
+.account-context summary {
+  cursor: pointer;
+  font-size: 23px;
+  list-style: none;
+  padding: 0 6px;
+  color: #7b6c8b;
+}
+.account-context > div {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  width: 200px;
+  z-index: 8;
+  background: #fff;
+  border: 1px solid #e8e1ef;
+  box-shadow: 0 8px 25px #8f7aa533;
+  border-radius: 12px;
+  padding: 6px;
+}
+.account-context button {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  color: #625271;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.account-context button:hover {
+  background: #f6f1fc;
+}
+.credit-card-art {
+  background: linear-gradient(
+    125deg,
+    var(--bank-color),
+    color-mix(in srgb, var(--bank-color), #344054 32%)
+  );
+  color: #fff;
+  padding: 17px;
+  border-radius: 14px;
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.credit-card-art span {
+  font-size: 11px;
+  opacity: 0.85;
+}
+.credit-card-art strong {
+  font-size: 16px;
+  font-weight: 400;
+}
+.credit-card-art small {
+  letter-spacing: 0.08em;
+  font-size: 11px;
+}
+.account-money-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 15px 0;
+}
+.account-money-grid div:last-child {
+  grid-column: 1/-1;
+}
+.account-money-grid dt {
+  color: #8b8395;
+  font-size: 10px;
+}
+.account-money-grid dd {
+  font-size: 17px;
+  font-weight: 400;
+  margin: 4px 0 0;
+}
+.account-date-row {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #8b8395;
+}
+.account-balance-label {
+  color: #8b8395;
+  font-size: 11px;
+  margin: 15px 0 6px;
+}
+.account-main-balance {
+  display: block;
+  font-size: 25px;
+  font-weight: 400;
+  color: #33364b;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+.institution-account > small {
+  display: block;
+  font-size: 10px;
+  color: #8b8395;
+  margin: 7px 0;
+}
+.account-movements-link {
+  margin-top: 14px;
+  font-size: 11px;
+}
+.account-recent {
+  margin-top: 10px;
+  font-size: 11px;
+  border-top: 1px solid #eee8f4;
+}
+.account-recent > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f1edf5;
+}
+.account-recent small {
+  display: block;
+  color: #8b8395;
+  font-size: 10px;
+  margin-top: 3px;
+}
+.account-recent strong {
+  font-weight: 500;
+  white-space: nowrap;
+}
+.bank-registration-dialog {
+  width: min(650px, calc(100vw - 24px)) !important;
+}
+.bank-registration-dialog fieldset {
+  border: 1px solid #e8e2ef;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 15px 0;
+}
+.bank-registration-dialog legend {
+  font-size: 12px;
+  color: #7c668d;
+  padding: 0 6px;
+}
+.bank-registration-dialog .bank-type-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.bank-registration-dialog .bank-type-options label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  font-size: 12px;
+}
+.bank-registration-dialog .bank-type-options input {
+  width: 16px;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .institution-grid,
+  .institution-accounts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .institution-card {
+    padding: 14px;
+  }
+  .institution-account {
+    padding: 13px;
+  }
+  .bank-registration-dialog .form-columns {
+    grid-template-columns: 1fr;
+  }
+}

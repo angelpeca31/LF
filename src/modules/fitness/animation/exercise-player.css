@@ -1,0 +1,293 @@
+.exercise-animation-player {
+  width: 100%;
+  text-align: left;
+  color: #34304a;
+  box-sizing: border-box;
+}
+.exercise-player-title {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  color: #76648d;
+  letter-spacing: 0.02em;
+}
+.exercise-player-title small {
+  color: #8664a7;
+  font-size: 10px;
+}
+.exercise-mode-tabs {
+  display: flex;
+  gap: 5px;
+  margin: 15px 0;
+}
+.exercise-mode-tabs button {
+  flex: 1;
+  border: 1px solid #e2d4f1;
+  border-radius: 11px;
+  background: #fbf8ff;
+  color: #715584;
+  font: inherit;
+  font-size: 11px;
+  padding: 10px 5px;
+  cursor: pointer;
+}
+.exercise-mode-tabs button[aria-pressed="true"] {
+  background: #8542d4;
+  border-color: #8542d4;
+  color: #fff;
+}
+.exercise-avatar-frame {
+  position: relative;
+  background: radial-gradient(ellipse at 45% 40%, #fff8, #e9dff4);
+  border-radius: 18px;
+  overflow: hidden;
+  min-width: 0;
+}
+.exercise-avatar-frame .articulated-stage {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  height: auto;
+}
+.exercise-trajectory {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(100% - 31px);
+  pointer-events: none;
+}
+.exercise-pose-caption {
+  display: block;
+  padding: 9px 4px;
+  font-size: 10px;
+  text-align: center;
+  color: #766088;
+  min-height: 31px;
+  box-sizing: border-box;
+}
+.exercise-avatar-error {
+  background: radial-gradient(ellipse at 45% 40%, #fff8, #f2dfe4);
+}
+.exercise-error-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.exercise-error-comparison .exercise-pose-caption {
+  font-size: 9px;
+}
+.exercise-player-controls {
+  margin-top: 14px;
+}
+.exercise-player-transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.exercise-player-transport > .primary-button {
+  padding: 11px 14px !important;
+  font-size: 12px !important;
+  min-height: 40px;
+  flex: 1;
+}
+.exercise-player-transport label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+}
+.exercise-player-transport select {
+  padding: 7px;
+  border: 1px solid #dfd2ef;
+  border-radius: 8px;
+  background: #fff;
+  color: #604c76;
+}
+.exercise-timeline {
+  display: flex !important;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11px;
+  margin: 13px 0 !important;
+}
+.exercise-timeline input {
+  width: 100%;
+  accent-color: #9149d7;
+  min-height: 28px;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.exercise-player-stills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.exercise-player-stills button {
+  border: 1px solid #e0d1ee;
+  background: #fff9;
+  color: #705389;
+  border-radius: 8px;
+  padding: 9px 7px;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+.exercise-player-stills label {
+  display: flex !important;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  margin: 0 !important;
+}
+.exercise-technique-guide {
+  margin-top: 18px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.exercise-technique-guide p {
+  font-size: 12px !important;
+  margin: 8px 0 !important;
+}
+.exercise-technique-guide details {
+  font-size: 10px;
+  margin-top: 12px;
+}
+.exercise-technique-guide summary {
+  cursor: pointer;
+  color: #8551b8;
+}
+.muscle-key {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.muscle-key.primary {
+  background: #b765dc;
+}
+.muscle-key.secondary {
+  background: #edaf65;
+}
+.exercise-preview-visual:has(.exercise-animation-player) {
+  justify-content: flex-start;
+  padding: 18px;
+}
+.exercise-player-gallery {
+  display: grid;
+  gap: 20px;
+}
+.exercise-player-gallery > article {
+  padding: 20px;
+  border: 1px solid #e3d6ef;
+  border-radius: 22px;
+  background: white;
+}
+.exercise-player-gallery .exercise-animation-player {
+  max-width: 500px;
+  margin: auto;
+}
+.exercise-animation-player button:focus-visible,
+.exercise-animation-player select:focus-visible {
+  outline: 3px solid #a665df;
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .exercise-error-comparison {
+    gap: 5px;
+  }
+  .exercise-avatar-frame .articulated-stage {
+    max-height: 320px;
+  }
+  .exercise-preview-visual:has(.exercise-animation-player) {
+    padding: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exercise-animation-player * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.exercise-pose-caption {
+  height: 40px;
+}
+.exercise-trajectory {
+  height: calc(100% - 40px);
+}
+.exercise-animation-player [data-animation-metrics] {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 10px;
+}
+/* Refinamiento limitado a la flexión en pared hasta aprobar el piloto. */
+.wall-push-player .exercise-avatar-frame {
+  background: radial-gradient(ellipse at 40% 65%, #f3f0f7, #fafafb 72%);
+  box-shadow: inset 0 0 0 1px #eeebf2;
+}
+.wall-push-player .exercise-avatar-error {
+  background: #fcf7f7;
+}
+.wall-push-player .exercise-mode-tabs {
+  margin: 8px 0;
+}
+.wall-push-player .exercise-mode-tabs button {
+  padding: 8px 5px;
+}
+.wall-push-player .articulated-stage {
+  max-height: 300px;
+}
+.compact-controls {
+  margin-top: 8px;
+}
+.compact-controls .exercise-player-transport {
+  padding: 5px;
+  gap: 6px;
+  border: 1px solid #e7e3ed;
+  border-radius: 12px;
+  background: #fff;
+}
+.compact-controls .exercise-player-transport label {
+  display: flex !important;
+  margin: 0 !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+.compact-controls .exercise-player-transport select {
+  min-height: 40px;
+  padding: 5px;
+}
+.compact-controls .repeat-toggle {
+  min-width: 40px;
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: #f5f3f8;
+  color: #665c74;
+  font-size: 23px;
+  cursor: pointer;
+}
+.compact-controls .repeat-toggle[aria-pressed="true"] {
+  color: #743bb6;
+  background: #eee7f8;
+}
+.compact-controls .exercise-timeline {
+  margin: 5px 0 !important;
+  font-size: 10px;
+  gap: 0;
+}
+.compact-controls .exercise-player-stills {
+  justify-content: space-between;
+}
+.compact-controls .exercise-player-stills button {
+  min-height: 36px;
+  padding: 5px 8px;
+}
+.wall-push-player .exercise-technique-guide {
+  margin-top: 10px;
+}

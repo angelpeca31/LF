@@ -1,8 +1,12 @@
 import { Avatar, initialAvatar } from "../../shared/components/Avatar";
 import { PageHeading, Panel } from "../../shared/components/Dashboard";
 import { useDemo } from "../../shared/demo";
+import { useFitness } from "../fitness/data/FitnessProvider";
+import { trainingStats } from "../fitness/domain/training";
 export function CharacterPage() {
   const { avatar, setAvatar } = useDemo();
+  const { state: fitness } = useFitness();
+  const sporting = trainingStats(fitness);
   return (
     <>
       <PageHeading
@@ -14,6 +18,13 @@ export function CharacterPage() {
         <section className="card avatar-stage">
           <Avatar style={avatar} />
           <p>Vista previa en tiempo real</p>
+          {sporting.count > 0 && (
+            <span className="positive-badge">
+              {sporting.count === 1
+                ? "Primera sesión registrada"
+                : `${sporting.count} sesiones registradas`}
+            </span>
+          )}
         </section>
         <Panel title="Hazlo tuyo" icon="settings">
           <p className="fine-print">

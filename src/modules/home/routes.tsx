@@ -15,7 +15,7 @@ import { dailyTraining } from "../fitness/domain/training";
 export function HomePage() {
   const { avatar, completed, sleep, appointment } = useDemo();
   const minutes = durationMinutes(sleep.bedtime, sleep.wake);
-  const { state } = useFinance();
+  const { realState: state } = useFinance();
   const finance = overview(state);
   const { state: fitness } = useFitness();
   const training = dailyTraining(fitness);
@@ -108,17 +108,20 @@ export function HomePage() {
           <p>Organiza lo que te importa.</p>
         </section>
         <Panel title="Tus finanzas" icon="money">
-          <p className="section-caption">RESUMEN ILUSTRATIVO · MXN</p>
+          <p className="section-caption">RESUMEN PERSONAL · MXN</p>
           {[
             {
               title: "Débito disponible",
               value: finance.debit,
               max: finance.reference,
-              detail: `Referencia de liquidez: ${money(finance.reference)}`,
+              detail:
+                finance.reference > 0
+                  ? `Referencia de liquidez: ${money(finance.reference)}`
+                  : "Sin referencia de liquidez",
               color: "green",
             },
             {
-              title: "Crédito utilizado",
+              title: "Deuda actual de crédito",
               value: finance.credit,
               max: finance.limit,
               detail: `Límite total: ${money(finance.limit)}`,
@@ -189,7 +192,7 @@ export function HomePage() {
                 ]
               : []),
             {
-              time: training.target ? fitness.preferences.time : "Hoy",
+              time: training.target ? training.time : "Hoy",
               title: training.target
                 ? (training.recordedRoutineName ??
                   training.routine?.name ??
@@ -229,7 +232,7 @@ export function HomePage() {
         icon="calendar"
         className="finance-agenda-home"
       >
-        <FinanceDates />
+        <FinanceDates personalOnly />
       </Panel>
     </>
   );

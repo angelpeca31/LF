@@ -2,8 +2,13 @@ import { Link } from "react-router";
 import "../finance.css";
 import { useFinance } from "../data/FinanceProvider";
 import { upcomingDates } from "../domain/ledger";
-export function FinanceDates() {
-  const { state } = useFinance();
+export function FinanceDates({
+  personalOnly = false,
+}: {
+  personalOnly?: boolean;
+}) {
+  const { state: selectedState, realState } = useFinance();
+  const state = personalOnly ? realState : selectedState;
   const dates = upcomingDates(state);
   return (
     <div className="finance-dates">
@@ -37,8 +42,8 @@ export function FinanceDates() {
         </p>
       )}
       <p className="fine-print">
-        Fechas mensuales configuradas en cuentas ficticias. No se calcula el
-        pago mínimo ni el saldo al corte.
+        Fechas mensuales configuradas por cuenta. No se calcula el pago mínimo
+        ni el saldo al corte.
       </p>
     </div>
   );

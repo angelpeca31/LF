@@ -73,6 +73,7 @@ export function AccountForm({
       onSubmit={(event) =>
         save(event, (data) => {
           const item: Account = {
+            ...account,
             id: account?.id ?? crypto.randomUUID(),
             bankId: value(data, "bank"),
             name: value(data, "name").trim(),
@@ -80,9 +81,13 @@ export function AccountForm({
             opening: parseMoney(value(data, "opening")),
             limit: type === "credit" ? parseMoney(value(data, "limit")) : 0,
             reference:
-              type === "debit" ? parseMoney(value(data, "reference")) : 0,
+              type === "debit" && value(data, "reference")
+                ? parseMoney(value(data, "reference"))
+                : 0,
             cutDay: type === "credit" ? Number(value(data, "cutDay")) : 1,
             payDay: type === "credit" ? Number(value(data, "payDay")) : 1,
+            last4: value(data, "last4") || undefined,
+            ownerId: account?.ownerId ?? state.ownerId,
           };
           return { ...state, accounts: replace(state.accounts, item) };
         })
@@ -111,13 +116,13 @@ export function AccountForm({
         </select>
       </label>
       <label>
-        Nombre de la cuenta ficticia
+        Nombre de la cuenta
         <input
           name="name"
           required
           maxLength={40}
           defaultValue={account?.name}
-          placeholder="Ej. Cuenta de prueba"
+          placeholder="Ej. Cuenta principal"
           autoComplete="off"
         />
       </label>
@@ -132,6 +137,18 @@ export function AccountForm({
           <option value="credit">Crédito</option>
           <option value="savings">Ahorro</option>
         </select>
+      </label>
+      <label>
+        Últimos cuatro dígitos (opcional)
+        <input
+          name="last4"
+          inputMode="numeric"
+          pattern="[0-9]{4}"
+          minLength={4}
+          maxLength={4}
+          autoComplete="off"
+          defaultValue={account?.last4}
+        />
       </label>
       <label>
         {type === "credit" ? "Deuda inicial (MXN)" : "Saldo inicial (MXN)"}
@@ -196,15 +213,17 @@ export function AccountForm({
         </>
       ) : type === "debit" ? (
         <label>
-          Referencia de liquidez (MXN)
+          Referencia de liquidez (MXN, opcional)
           <input
             name="reference"
             type="number"
             min="0.01"
             max="999999999.99"
             step="0.01"
-            required
-            defaultValue={((account?.reference ?? 2000000) / 100).toFixed(2)}
+
+            defaultValue={
+              account?.reference ? (account.reference / 100).toFixed(2) : ""
+            }
           />
           <small>
             Referencia visual para la barra de Inicio; no limita el saldo.
@@ -216,7 +235,7 @@ export function AccountForm({
         </p>
       )}
       <FormEnd error={error}>
-        {account ? "Guardar cuenta" : "Crear cuenta de ejemplo"}
+        {account ? "Guardar cuenta" : "Crear cuenta"}
       </FormEnd>
     </form>
   );
@@ -360,7 +379,7 @@ export function MovementForm({
         </label>
       )}
       <label>
-        Concepto de ejemplo
+        Concepto
         <input
           name="note"
           maxLength={80}
@@ -448,9 +467,11 @@ export function BudgetForm({
 }
 export function GoalForm({
   goal,
+  accountId,
   onClose,
 }: {
   goal?: Goal;
+  accountId?: string;
   onClose: () => void;
 }) {
   const { state, error, save } = useSave(onClose);
@@ -488,7 +509,11 @@ export function GoalForm({
       </label>
       <label>
         Cuenta de ahorro
-        <select name="account" required defaultValue={goal?.accountId ?? ""}>
+        <select
+          name="account"
+          required
+          defaultValue={goal?.accountId ?? accountId ?? ""}
+        >
           <option value="" disabled>
             Selecciona una cuenta
           </option>

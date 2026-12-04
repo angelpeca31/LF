@@ -3,6 +3,7 @@ import { FinanceDates } from "../finance/components/FinanceDates";
 import { useDemo } from "../../shared/demo";
 import { Link } from "react-router";
 import { TrainingAgenda } from "../fitness/components/TrainingAgenda";
+import { TrainingCalendarSummary } from "../fitness/components/TrainingCalendarSummary";
 export function AgendaPage() {
   const { appointment, sleep } = useDemo();
   return (
@@ -44,6 +45,12 @@ export function AgendaPage() {
         </Panel>
         <Panel title="Cortes y pagos próximos" icon="money">
           <FinanceDates />
+        </Panel>
+        <Panel
+          title="Entrenamientos aprobados · próximos 7 días"
+          icon="fitness"
+        >
+          <TrainingCalendarSummary />
         </Panel>
       </div>
     </>

@@ -6,10 +6,12 @@ export function PageHeading({
   title,
   subtitle,
   icon,
+  badge = "Vista de demostración",
 }: {
   title: string;
   subtitle: string;
   icon: IconName;
+  badge?: string;
 }) {
   return (
     <header className="page-heading">
@@ -20,7 +22,7 @@ export function PageHeading({
         <h1 id="module-title">{title}</h1>
         <p>{subtitle}</p>
       </div>
-      <span className="demo-pill">Vista de demostración</span>
+      <span className="demo-pill">{badge}</span>
     </header>
   );
 }
@@ -124,10 +126,14 @@ export function Dialog({
   title,
   children,
   onClose,
+  note = "Solo demostración. Los cambios se conservan durante esta sesión; no introduzcas datos personales.",
+  className = "",
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
+  note?: string;
+  className?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -138,7 +144,7 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
-      className="dialog"
+      className={`dialog ${className}`}
       aria-labelledby="dialog-title"
       onCancel={onClose}
       onClick={(event) => {
@@ -155,10 +161,7 @@ export function Dialog({
           ×
         </button>
       </div>
-      <p className="dialog-note">
-        Solo demostración. Los cambios se conservan durante esta sesión; no
-        introduzcas datos personales.
-      </p>
+      <p className="dialog-note">{note}</p>
       {children}
     </dialog>
   );

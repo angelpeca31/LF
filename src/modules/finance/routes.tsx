@@ -51,7 +51,7 @@ const movementLabels = {
   transfer: "Transferencia",
 };
 export function FinancePage() {
-  const { state, commit } = useFinance();
+  const { state, commit, mode, setMode, hasLegacy } = useFinance();
   const [modal, setModal] = useState<Modal | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -83,7 +83,7 @@ export function FinancePage() {
   }
   function saved() {
     setModal(null);
-    setNotice("Cambio guardado en esta sesión de demostración.");
+    setNotice("Cambio guardado en este espacio temporal.");
   }
   function remove() {
     if (modal?.type !== "delete") return;
@@ -97,7 +97,7 @@ export function FinancePage() {
           state.goals.some((item) => item.accountId === modal.id))
       )
         throw new Error(
-          "Esta cuenta tiene movimientos o una meta vinculada. Elimina primero esos registros.",
+          "Esta cuenta tiene movimientos o una meta vinculada. Archívala para conservar su historial.",
         );
       const next = {
         ...state,
@@ -117,17 +117,63 @@ export function FinancePage() {
     <>
       <PageHeading
         title="Finanzas"
+        badge={
+          mode === "demo"
+            ? "Demostración"
+            : mode === "legacy"
+              ? "Consulta anterior"
+              : "Modo temporal · personal"
+        }
         subtitle="Tus cuentas claras. Tus metas, un poco más cerca."
         icon="money"
       />
+      <nav className="finance-scope-switch" aria-label="Espacio financiero">
+        <button
+          type="button"
+          aria-pressed={mode === "real"}
+          onClick={() => {
+            setMode("real");
+            setModal(null);
+          }}
+        >
+          Mis finanzas
+        </button>
+        <button
+          type="button"
+          aria-pressed={mode === "demo"}
+          onClick={() => {
+            setMode("demo");
+            setModal(null);
+          }}
+        >
+          Demostración
+        </button>
+        {hasLegacy && (
+          <button
+            type="button"
+            aria-pressed={mode === "legacy"}
+            onClick={() => {
+              setMode("legacy");
+              setModal(null);
+            }}
+          >
+            Registros anteriores
+          </button>
+        )}
+      </nav>
       <div className="finance-toolbar">
         <p>
-          Datos ficticios · MXN · cambios temporales, sin conexión bancaria.
+          {mode === "demo"
+            ? "Demostración · datos ficticios separados"
+            : mode === "legacy"
+              ? "Registros anteriores sin clasificar · consulta"
+              : "Mis finanzas · registros personales"}{" "}
+          · MXN · cambios temporales, sin conexión bancaria.
         </p>
         <button
           className="primary-button"
           onClick={() => open({ type: "movement" })}
-          disabled={!state.accounts.length}
+          disabled={!state.accounts.length || mode === "legacy"}
         >
           <Icon name="plus" size={17} />
           Nuevo movimiento
@@ -146,7 +192,7 @@ export function FinancePage() {
             tone: "green",
           },
           {
-            label: "Crédito utilizado",
+            label: "Deuda actual de crédito",
             value: summary.credit,
             detail: `Límite total ${money(summary.limit)}`,
             tone: "peach",
@@ -254,7 +300,7 @@ export function FinancePage() {
           >
             <table className="movement-table">
               <caption className="sr-only">
-                Movimientos de demostración filtrados
+                Movimientos filtrados
               </caption>
               <thead>
                 <tr>
@@ -344,7 +390,7 @@ export function FinancePage() {
           <div className="empty-state">
             <Icon name="file" size={35} />
             <h3>No hay movimientos con estos filtros</h3>
-            <p>Prueba otro mes o registra un movimiento de ejemplo.</p>
+            <p>Prueba otro mes o registra un movimiento.</p>
           </div>
         )}
       </Panel>
@@ -474,7 +520,7 @@ export function FinancePage() {
           ))}
           {!state.goals.length && (
             <p className="notice">
-              Asocia una cuenta de ahorro a tu primera meta de ejemplo.
+              Asocia una cuenta de ahorro a tu primera meta.
             </p>
           )}
           <p className="fine-print">
@@ -492,7 +538,7 @@ export function FinancePage() {
         <Dialog
           title={
             modal.type === "delete"
-              ? "Eliminar registro de ejemplo"
+              ? "Eliminar registro"
               : modal.type === "account"
                 ? modal.item
                   ? "Editar cuenta"
@@ -505,6 +551,7 @@ export function FinancePage() {
                     ? "Presupuesto mensual"
                     : "Meta de ahorro"
           }
+          note="Los cambios se conservan en este espacio temporal. No introduzcas credenciales bancarias."
           onClose={() => setModal(null)}
         >
           {modal.type === "account" ? (

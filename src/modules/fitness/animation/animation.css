@@ -1,0 +1,142 @@
+.animation-lab {
+  padding: clamp(16px, 3vw, 30px);
+  background: var(--fit-card, #fff);
+  border: 1px solid var(--fit-border, #e8dff3);
+  border-radius: 26px;
+}
+.animation-lab h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 16px 0;
+}
+.pilot-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0;
+}
+.pilot-selector button,
+.animation-keyframes button {
+  border: 1px solid #e0d1f2;
+  background: #faf7ff;
+  color: #654682;
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.pilot-selector button[aria-pressed="true"] {
+  background: #8643d7;
+  color: #fff;
+  border-color: #8643d7;
+}
+.animation-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+}
+.animation-canvas {
+  background: radial-gradient(ellipse at 45% 40%, #fff, #eee5fb 75%);
+  border-radius: 24px;
+  overflow: hidden;
+  text-align: center;
+}
+.articulated-stage {
+  width: 100%;
+  height: auto;
+  max-height: 490px;
+  display: block;
+}
+.animation-caption {
+  display: block;
+  font-size: 12px;
+  padding: 12px;
+  color: #776185;
+}
+.animation-info {
+  align-self: center;
+  min-width: 0;
+  line-height: 1.6;
+}
+.animation-info h3 {
+  font-size: 24px;
+}
+.animation-muscles {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.animation-muscles span {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #f1e4fc;
+  color: #7d3bac;
+  font-size: 12px;
+}
+.animation-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 24px 0;
+  padding: 16px;
+  background: #f7f3fc;
+  border-radius: 18px;
+  color: #55436b;
+}
+.animation-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.animation-controls label.check-row {
+  flex-direction: row;
+  align-items: center;
+}
+.animation-controls select {
+  padding: 9px;
+  border: 1px solid #ded4ea;
+  border-radius: 10px;
+  background: #fff;
+}
+.animation-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 13px;
+}
+.animation-timeline input {
+  width: 100%;
+  accent-color: #8945d7;
+  min-height: 28px;
+}
+.animation-keyframes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.animation-lab button:focus-visible,
+.animation-lab select:focus-visible {
+  outline: 3px solid #a06de3;
+  outline-offset: 3px;
+}
+.fitness-dark .animation-controls {
+  background: #30243d;
+  color: #eee3fb;
+}
+@media (max-width: 700px) {
+  .animation-layout {
+    grid-template-columns: 1fr;
+  }
+  .articulated-stage {
+    max-height: 390px;
+  }
+  .animation-controls {
+    gap: 12px;
+  }
+  .animation-info h3 {
+    font-size: 22px;
+  }
+}

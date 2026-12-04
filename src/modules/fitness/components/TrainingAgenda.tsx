@@ -8,7 +8,7 @@ export function TrainingAgenda() {
     <div className="training-agenda">
       <span>
         {today.target
-          ? `${state.preferences.time} · ${today.recordedRoutineName ?? today.routine?.name ?? "Entrenamiento"}`
+          ? `${today.time} · ${today.recordedRoutineName ?? today.routine?.name ?? "Entrenamiento"}`
           : "Hoy · Día de descanso"}
       </span>
       <Link className="text-link" to="/fitness">

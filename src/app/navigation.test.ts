@@ -26,7 +26,7 @@ describe("Navegación inicial", () => {
       expect(html).toContain('id="module-title"');
       expect(html).not.toContain("Página no encontrada");
       expect(html).toMatch(
-        /Vista de demostración|Sin datos personales ni servicios conectados/,
+        /Vista de demostración|Sin datos personales ni servicios conectados|Modo temporal/,
       );
     });
   }

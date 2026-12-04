@@ -1,0 +1,11 @@
+[
+{"exercise":"squat","viewport":"desktop","fps":40.0432,"frameMs":24.9730,"scriptMs":0.1599,"cycleMs":3808.217},
+{"exercise":"wall-push","viewport":"desktop","fps":36.1006,"frameMs":27.7003,"scriptMs":0.1753,"cycleMs":3216.6},
+{"exercise":"scapula","viewport":"desktop","fps":49.3983,"frameMs":20.2436,"scriptMs":0.1083,"cycleMs":3408.234},
+{"exercise":"bridge","viewport":"desktop","fps":56.5089,"frameMs":17.6963,"scriptMs":0.1590,"cycleMs":3608.167},
+{"exercise":"squat","viewport":"390x844","fps":60.0017,"frameMs":16.6662,"scriptMs":0.1647,"cycleMs":3808.217},
+{"exercise":"wall-push","viewport":"390x844","fps":60.0015,"frameMs":16.6663,"scriptMs":0.1593,"cycleMs":3208.284},
+{"exercise":"scapula","viewport":"390x844","fps":60.0025,"frameMs":16.6660,"scriptMs":0.1276,"cycleMs":3408.217},
+{"exercise":"bridge","viewport":"390x844","fps":60.0020,"frameMs":16.6661,"scriptMs":0.1510,"cycleMs":3608.2},
+{"exercise":"bridge","viewport":"390x844","speed":2,"fps":51.1449,"frameMs":19.5523,"scriptMs":0.1596,"cycleMs":1804.134}
+]

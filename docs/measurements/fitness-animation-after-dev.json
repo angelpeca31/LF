@@ -1,0 +1,6 @@
+[
+{"label":"native-squat","frames":324,"elapsedMs":8016.5,"fps":40.2919,"meanFrameMs":24.8189,"p95FrameMs":33.4,"meanScriptMs":0.1392,"reactCommits":31,"reactRenderMs":16.8,"cycleMs":3808.25},
+{"label":"native-wall-push","frames":268,"elapsedMs":8033.034,"fps":33.2378,"meanFrameMs":30.0863,"p95FrameMs":50,"meanScriptMs":0.1746,"reactCommits":30,"reactRenderMs":20.4,"cycleMs":3216.567},
+{"label":"native-scapula","frames":307,"elapsedMs":8033.3,"fps":38.0914,"meanFrameMs":26.2526,"p95FrameMs":50,"meanScriptMs":0.1358,"reactCommits":31,"reactRenderMs":20.2,"cycleMs":3400.1},
+{"label":"native-bridge","frames":410,"elapsedMs":8016.434,"fps":51.0202,"meanFrameMs":19.6001,"p95FrameMs":33.4,"meanScriptMs":0.2022,"reactCommits":31,"reactRenderMs":27.5,"cycleMs":3608.217}
+]

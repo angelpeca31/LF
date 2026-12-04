@@ -10,15 +10,15 @@ Aplicación modular de gestión personal, desarrollada desde cero. Inicializaci�
 - Alimentación con menús ilustrados en SVG, comidas que actualizan calorías/macros y el resumen de Inicio, objetivo, plan semanal de ejemplo y lista de compras interactiva.
 - Mi personaje accesible desde el menú del perfil: piel, cabello, vestimenta, peinado y lentes. Primer conjunto de capas; complexión, formas del rostro y ojos pendientes.
 - Inter incluida localmente mediante `@fontsource/inter` (licencia SIL OFL incluida en el paquete). Iconos SVG propios, sin solicitudes a servicios de fuentes o iconos.
-- Cambios únicamente en memoria durante la sesión. Recargar restablece la demostración. No hay almacenamiento médico, financiero o de contraseñas, ni conexión a servicios externos.
+- Los módulos ilustrativos y Finanzas mantienen estado temporal. Fitness permite optar por un perfil local cifrado y respaldos; sin activarlo también es temporal. No hay servicios externos conectados.
 
 Comunidad y Confidencial mantienen sus vistas de estructura. La navegación superior conserva Alimentación, Finanzas y Salud según lo solicitado. El detalle de verificación está en [fase visual](docs/fase-visual.md).
 
-## Fitness local
+## Fitness
 
-Objetivo, nivel, equipo, días y horario configurables. Plan semanal con una rutina elegida; creación y edición de rutinas desde un catálogo de ocho ejercicios, series, repeticiones, carga externa y descanso. Las preferencias organizan el calendario, sin generar una prescripción o adaptar automáticamente ejercicios.
+Siete secciones con evaluación breve de cinco pasos (14 preguntas, niveles y calendario; 64 campos disponibles en modo ampliado), biblioteca de 21 ejercicios/actividades, motor local conservador de propuestas, aprobación y versionado, sesiones de fuerza/cardio y estadísticas de registros reales. Conserva el editor manual anterior. Perfil local cifrado opcional con respaldo exportable; interfaz offline disponible en producción tras la primera carga.
 
-Una sesión en curso a la vez, con copia de la rutina. Registra cada serie, desmarca para corregirla y finaliza solo al completar todas las series e ingresar duración. Historial con detalle, minutos y volumen externo; comparación por ejercicio usando registros reales de esta demostración. Inicio y Agenda comparten el entrenamiento y cumplimiento del día. Cambios en memoria; recargar restaura la demostración. Sin IA, dispositivos ni estimaciones de calorías. Consultar [Fitness local](docs/fitness-local.md).
+No incluye IA conectada, dispositivos, sincronización remota, protocolos clínicos ni preparación deportiva especializada. Los casos no compatibles se bloquean. Consultar el [registro técnico y validación del rediseño](docs/fitness-redesign.md).
 
 ## Finanzas local
 
@@ -78,3 +78,16 @@ referencias/           # Copias intactas de las referencias oficiales
 Las vistas visuales usan datos ficticios identificados; los módulos restantes son estructuras sin datos personales. No hay persistencia, autenticación, IA ni conexiones externas. No es una aplicación lista para producción.
 
 Documentación: [requisitos](docs/requisitos.md), [arquitectura](docs/arquitectura.md), [diseño](docs/diseno.md), [referencias](docs/referencias.md).
+
+El [laboratorio de cinco pilotos articulados](docs/fitness-animation-pilots.md) está en `/fitness?view=pilotos`, pendiente de aprobación visual y revisión técnica antes de extenderlo a la biblioteca.
+
+La evaluación incorpora [escenarios de respuestas y trazabilidad de uso](docs/fitness-assessment-scenarios.md), contexto de salud condicional y confirmación sin generación de plan.
+
+La revisión de los [cuatro ejercicios de la rutina y su motor optimizado](docs/fitness-exercise-player.md) está disponible en `/fitness?view=demostraciones` y en el panel izquierdo del detalle de rutina. Incluye mediciones de rendimiento y límites de validación técnica.
+
+Refinamiento del piloto de flexión en pared: [arquitectura, validación y alternativas](docs/fitness-wall-push-refinement.md).
+
+Entrenamiento activo unificado: [recursos compartidos, registro y descanso](docs/fitness-active-training.md).
+
+Catálogo maestro Fitness: [auditoría previa](docs/fitness-catalog-audit-before.md) y [cobertura/plan de ampliación](docs/fitness-master-catalog.md).
+Administrador financiero: [bancos, ámbitos y validación](docs/finance-bank-administration.md).

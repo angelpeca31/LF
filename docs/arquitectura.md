@@ -13,3 +13,9 @@ Fitness usa su dominio independiente `modules/fitness/domain/training.ts` y un p
 Rutas: `/`, `/salud`, `/salud/sueno`, `/finanzas`, `/fitness`, `/alimentacion`, `/agenda`, `/comunidad`, `/confidencial`, `/mi-personaje`; cualquier otra muestra recuperación al inicio.
 
 Preparación móvil: viewport, layout adaptable y separación de dominio. Capacitor y almacenamiento móvil requieren diseño posterior. Seguridad futura: modelo de amenazas, autenticación, autorización, políticas por usuario, minimización de datos y validación antes de manejar información privada. No colocar claves privilegiadas en variables VITE_*.
+
+## Rediseño Fitness local (diciembre 2026)
+
+Fitness amplía su dominio en `modules/fitness/domain` con evaluación, planes y versiones. `engine` contiene reglas, seguridad, selección, calendario, generación, validación, progresión y analítica independientes de la interfaz. El proveedor mantiene compatibilidad con rutinas y sesiones previas. Inicio y Agenda derivan resúmenes; Alimentación recibe solo actividad si se activa el consentimiento.
+
+Este módulo es una excepción al estado efímero de la fase visual descrita arriba: puede guardar perfiles cifrados AES-GCM en localStorage por ownerId con clave derivada de frase solo en memoria. No hay servidor, autorización remota ni base de datos. El modo temporal sigue siendo el inicial. Un service worker de producción conserva la interfaz y assets para uso offline, sin guardar datos personales descifrados. Contratos de IA/dispositivos indican no configurado y no hacen solicitudes. Detalles, pruebas y límites en `fitness-redesign.md`.
