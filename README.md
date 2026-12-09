@@ -94,9 +94,11 @@ Remove-Item Env:SKILL_CREATOR_TEST_INSTALLED
 
 En este modo, cada proceso de la CLI se inicia desde una carpeta temporal con Python aislado (`-I`) y salida UTF-8. Las comprobaciones verifican el origen del módulo, la versión de los metadatos instalados y la carga del punto de entrada registrado. La CI ejecuta la batería habitual y esta modalidad en cada combinación de sistema y versión de Python.
 
-La prueba opcional de descubrimiento nativo requiere Codex CLI instalado y acceso a su base de estado local. Se activa con `SKILL_CREATOR_CODEX_INTEGRATION=1`. Instala una Skill en un proyecto temporal y comprueba que `skills/list` del app-server la devuelve habilitada. Consulta los resultados y pendientes en [el informe de pruebas](skill-creator-v04/docs/testing/results-v0.2.1.md).
+La prueba opcional de descubrimiento nativo requiere Codex CLI instalado y acceso a su base de estado local. Se activa con `SKILL_CREATOR_CODEX_INTEGRATION=1`. Instala una Skill en un proyecto temporal y comprueba que `skills/list` del app-server la devuelve habilitada. OpenCode dispone de una prueba opcional de descubrimiento y carga del cuerpo con `SKILL_CREATOR_OPENCODE_INTEGRATION=1` y la ruta del ejecutable en `SKILL_CREATOR_OPENCODE_EXE`. Consulta los comandos, resultados y bloqueos de los cuatro agentes en [el informe nativo de v0.3.2](skill-creator-v04/docs/testing/native-results-v0.3.2.md).
 
 ## Estado de desarrollo
+
+La comprobación opcional de Claude Code se activa con `SKILL_CREATOR_CLAUDE_INTEGRATION=1` y la ruta de la CLI en `SKILL_CREATOR_CLAUDE_EXE`. El modo `SKILL_CREATOR_CLAUDE_MODEL=1` exige autenticación y verifica que el modelo responda con el marcador del cuerpo de la Skill. Puede consumir uso del modelo; consulta los comandos y resultados en el informe nativo anterior.
 
 La referencia de diseño está en [la especificación v0.4](skill-creator-v04/README.md). Esta entrega incorpora los cuatro primeros incrementos del plan. La integración con proveedores remotos queda para una decisión posterior.
 

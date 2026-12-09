@@ -12,6 +12,7 @@ import unittest
 from pathlib import Path
 
 from test_cli import CliFixture
+from skill_creator import __version__
 from skill_creator.plans import deployment_plan, install
 
 
@@ -65,7 +66,7 @@ class CodexDiscoveryTests(CliFixture):
                 self.fail("Tiempo agotado esperando respuesta de Codex")
 
             try:
-                send({"id": 1, "method": "initialize", "params": {"clientInfo": {"name": "skill_creator_test", "version": "0.2.1"}}})
+                send({"id": 1, "method": "initialize", "params": {"clientInfo": {"name": "skill_creator_test", "version": __version__}}})
                 response(1)
                 send({"method": "initialized", "params": {}})
                 send({"id": 2, "method": "skills/list", "params": {"cwds": [str(project)], "forceReload": True}})

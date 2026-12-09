@@ -7,3 +7,4 @@ build/
 dist/
 /*.zip
 imported-skills/
+.native-tools/
