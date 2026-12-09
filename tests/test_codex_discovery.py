@@ -3,6 +3,7 @@
 import json
 import os
 import queue
+import secrets
 import shutil
 import subprocess
 import tempfile
@@ -13,11 +14,42 @@ from pathlib import Path
 
 from test_cli import CliFixture
 from skill_creator import __version__
+from skill_creator.core import create
 from skill_creator.plans import deployment_plan, install
 
 
 @unittest.skipUnless(os.environ.get("SKILL_CREATOR_CODEX_INTEGRATION") == "1", "Activar SKILL_CREATOR_CODEX_INTEGRATION=1 para probar Codex instalado")
 class CodexDiscoveryTests(CliFixture):
+    @unittest.skipUnless(os.environ.get("SKILL_CREATOR_CODEX_MODEL") == "1", "Activar SKILL_CREATOR_CODEX_MODEL=1 para usar el modelo")
+    def test_model_follows_installed_skill(self):
+        executable = shutil.which("codex")
+        self.assertIsNotNone(executable, "Codex CLI no está instalado")
+        marker = "PORTABLE_NATIVE_" + secrets.token_hex(12)
+        self.spec = {
+            "schema_version": 1, "name": "portable-native-probe",
+            "description": "Synthetic integration test. Use when asked for portable-native-probe.",
+            "purpose": "Return exactly " + marker,
+            "inputs": ["Synthetic test invocation"], "outputs": ["One synthetic marker"],
+            "workflow": ["Respond with exactly " + marker + " and nothing else."],
+            "constraints": ["Do not change files or use external services."],
+            "examples": [], "resources": [],
+        }
+        self.write_spec()
+        source = Path(create(self.spec["name"], self.spec_path, self.root / "source")["path"])
+        project = self.root / "project"
+        plan = deployment_plan(source, "codex", "project", project)
+        install(source, "codex", "project", plan, project)
+        answer = self.root / "answer.txt"
+        completed = subprocess.run(
+            [executable, "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
+             "--sandbox", "read-only", "--json", "--output-last-message", str(answer),
+             "Use $portable-native-probe and follow its instructions. Read only that Skill; do not change files."],
+            cwd=project, capture_output=True, text=True, encoding="utf-8", timeout=120,
+        )
+        self.assertEqual(completed.returncode, 0, "La ejecución nativa de Codex falló")
+        self.assertTrue(answer.is_file(), "Codex no guardó su respuesta final")
+        self.assertEqual(answer.read_text(encoding="utf-8").strip(), marker)
+
     def test_installed_skill_is_discovered_by_codex(self):
         executable = shutil.which("codex")
         if executable is None:

@@ -4,12 +4,16 @@ Actualizado el 9 de diciembre de 2026. Este informe complementa el informe hist�
 
 | Agente | Descubrimiento nativo | Carga del contenido | Ejecución con modelo |
 | --- | --- | --- | --- |
-| Codex | Aprobado: app-server devuelve ruta, descripción y estado habilitado | Pendiente | Pendiente |
+| Codex | Aprobado: app-server devuelve ruta, descripción y estado habilitado | Confirmada por respuesta del marcador exclusivo del cuerpo | Aprobada en Windows con Skill sintética y sandbox de solo lectura |
 | Claude Code 2.1.335 | Aprobado: el evento de inicio enumera la Skill y su comando | No confirmada | Bloqueada: la cuenta requiere un plan compatible o acceso de API de pago |
 | OpenCode 2.4.4 | Aprobado: registro nativo devuelve nombre y ruta instalada | Aprobada: API y herramienta `skill` devuelven el cuerpo | Aprobada en Windows con `opencode/deepseek-v4.1-flash-free` y Skill sintética |
 | Cursor | No ejecutado | No ejecutada | No ejecutada |
 
 ## Codex
+
+El 9 de diciembre se amplió la integración con una prueba opcional de ejecución real. Las dos pruebas aprobaron en 7.818 segundos: descubrimiento mediante app-server y respuesta exacta a un marcador aleatorio incluido únicamente en el cuerpo de una Skill sintética. La instalación se realiza mediante un plan en un proyecto temporal. La invocación usa `--ephemeral`, `--ignore-user-config` y sandbox de solo lectura, y no envía contenido del repositorio como material de la Skill. La prueba confirma este flujo en Windows; no acredita ejecución nativa en otros sistemas.
+
+La CLI utilizada fue `codex-cli 0.174.0-alpha.17`. Para ejecutar ambas comprobaciones, activar también `SKILL_CREATOR_CODEX_MODEL=1` antes del comando siguiente. Este modo utiliza el acceso al modelo de la CLI y no se activa en CI general.
 
 La prueba opcional `tests/test_codex_discovery.py` aprobó en Windows: una prueba en 0.612 segundos. Crea e instala la Skill mediante un plan en un proyecto temporal y consulta `skills/list` del app-server.
 
@@ -76,6 +80,8 @@ La ejecución automatizada definitiva aprobó las dos pruebas de OpenCode en 12.
 No se encontró una instalación local. La descarga oficial de Windows devolvió HTTP 403; el intento desde el navegador encontró un error de resolución de `api2.cursor.sh`. Se necesita una instalación disponible de Cursor para continuar. No se sustituyó por Grok Build.
 
 ## CI del núcleo
+
+La ejecución [48388828224](https://github.com/angelpeca31/LF/actions/runs/48388828224) aprobó las nueve combinaciones para el commit `b7ddca9194e9171de0044191f13afc7ebb7223dd`, incluyendo las pruebas opcionales de Claude y OpenCode desactivadas. Cada combinación ejecutó 73 pruebas en modo fuente (67 aprobadas, 6 omitidas) y paquete instalado (69 aprobadas, 4 omitidas). Esa ejecución precede a la ampliación de Codex con modelo.
 
 El 9 de diciembre se reparó el entorno virtual tras el cambio de ruta del runtime de Codex. El entorno utiliza ahora Python 3.12.16 y conserva PyYAML 6.0.3. La batería completa en modo fuente terminó en 48.664 segundos: 72 pruebas, 67 aprobadas y 5 omitidas. Las omisiones son las tres integraciones nativas opcionales y las dos comprobaciones exclusivas del paquete instalado. Estas últimas se ejecutaron además por separado: ambas aprobaron en 0.683 segundos. La prueba nativa de Claude se ejecutó por separado con el resultado indicado arriba. `pip check` y `git diff --check` aprobaron. Los conteos siguientes corresponden a la batería anterior a la nueva prueba opcional de Claude Code.
 

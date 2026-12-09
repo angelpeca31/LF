@@ -98,6 +98,8 @@ La prueba opcional de descubrimiento nativo requiere Codex CLI instalado y acces
 
 ## Estado de desarrollo
 
+Codex dispone además de una prueba de ejecución de instrucciones con `SKILL_CREATOR_CODEX_MODEL=1` junto con la variable de integración anterior. Instala una Skill sintética en un proyecto temporal y comprueba su respuesta exacta mediante la CLI en modo de solo lectura. Codex y OpenCode aprobaron este flujo con modelo en Windows; Claude Code y Cursor conservan los bloqueos documentados.
+
 La comprobación opcional de Claude Code se activa con `SKILL_CREATOR_CLAUDE_INTEGRATION=1` y la ruta de la CLI en `SKILL_CREATOR_CLAUDE_EXE`. El modo `SKILL_CREATOR_CLAUDE_MODEL=1` exige autenticación y verifica que el modelo responda con el marcador del cuerpo de la Skill. Puede consumir uso del modelo; consulta los comandos y resultados en el informe nativo anterior.
 
 La referencia de diseño está en [la especificación v0.4](skill-creator-v04/README.md). Esta entrega incorpora los cuatro primeros incrementos del plan. La integración con proveedores remotos queda para una decisión posterior.
