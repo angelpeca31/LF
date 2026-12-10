@@ -8,3 +8,6 @@ dist/
 /*.zip
 imported-skills/
 .native-tools/
+/piloto-0.3.2/
+/lifeos-install-plan.json
+/*.zip.sha256

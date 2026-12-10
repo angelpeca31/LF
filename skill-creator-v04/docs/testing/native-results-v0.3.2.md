@@ -1,6 +1,6 @@
 # Pruebas nativas de v0.3.2
 
-Actualizado el 9 de diciembre de 2026. Este informe complementa el informe histórico de v0.2.1; no considera una instalación de archivos como prueba de ejecución con modelo.
+Actualizado el 10 de diciembre de 2026. Este informe complementa el informe histórico de v0.2.1; no considera una instalación de archivos como prueba de ejecución con modelo.
 
 | Agente | Descubrimiento nativo | Carga del contenido | Ejecución con modelo |
 | --- | --- | --- | --- |
@@ -80,6 +80,8 @@ La ejecución automatizada definitiva aprobó las dos pruebas de OpenCode en 12.
 No se encontró una instalación local. La descarga oficial de Windows devolvió HTTP 403; el intento desde el navegador encontró un error de resolución de `api2.cursor.sh`. Se necesita una instalación disponible de Cursor para continuar. No se sustituyó por Grok Build.
 
 ## CI del núcleo
+
+La ejecución [48392258631](https://github.com/angelpeca31/LF/actions/runs/48392258631) aprobó las nueve combinaciones para `5a9d4e2c367357a0096b0ff286fba8f5515bf538`. Cada combinación ejecutó 74 pruebas: 67 aprobadas y 7 omitidas en modo fuente; 69 aprobadas y 5 omitidas en modo instalado. Incluye la nueva prueba de Codex desactivada por defecto. Los resultados anteriores se conservan como historial.
 
 La ejecución [48388828224](https://github.com/angelpeca31/LF/actions/runs/48388828224) aprobó las nueve combinaciones para el commit `b7ddca9194e9171de0044191f13afc7ebb7223dd`, incluyendo las pruebas opcionales de Claude y OpenCode desactivadas. Cada combinación ejecutó 73 pruebas en modo fuente (67 aprobadas, 6 omitidas) y paquete instalado (69 aprobadas, 4 omitidas). Esa ejecución precede a la ampliación de Codex con modelo.
 
